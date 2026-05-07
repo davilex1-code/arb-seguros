@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARB Seguros — All Risks Broker</title>
+<meta name="description" content="ARB Seguros: broker de seguros con presencia nacional. Soluciones para personas, empresas y productores asesores de seguros en Argentina.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#b8860b;--gold2:#d4a017;
+}
+html{scroll-behavior:smooth;}
+body{background:#fff;color:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;}
+
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:52px;background:rgba(255,255,255,0.92);
+  border-bottom:0.5px solid #d2d2d7;position:sticky;top:0;z-index:100;
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+}
+.nav-logo{font-size:19px;font-weight:700;letter-spacing:-0.5px;color:#000;text-decoration:none;}
+.nav-logo em{font-style:normal;color:var(--gold);}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{font-size:12px;color:#1d1d1f;text-decoration:none;letter-spacing:0.1px;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{font-size:12px;color:var(--gold);text-decoration:none;font-weight:500;}
+
+.hero{background:#000;padding:120px 48px 100px;text-align:center;}
+.eyebrow-light{font-size:11px;letter-spacing:3px;color:var(--gold2);margin-bottom:20px;font-weight:500;display:block;}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.06;letter-spacing:-2px;color:#f5f5f7;margin-bottom:20px;}
+.hero h1 em{font-style:normal;color:var(--gold2);}
+.hero-sub{font-size:17px;color:#6e6e73;max-width:500px;margin:0 auto 44px;line-height:1.6;}
+.hero-actions{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;}
+.btn-gold{background:var(--gold2);color:#000;border:none;padding:14px 32px;border-radius:980px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-ghost{background:transparent;color:#f5f5f7;border:0.5px solid #444;padding:14px 32px;border-radius:980px;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block;}
+.hero-scroll{margin-top:64px;display:flex;justify-content:center;gap:48px;flex-wrap:wrap;}
+.hero-scroll-item{text-align:center;}
+.hero-scroll-num{font-size:32px;font-weight:700;color:var(--gold2);letter-spacing:-1px;}
+.hero-scroll-lbl{font-size:11px;color:#6e6e73;margin-top:4px;letter-spacing:0.5px;}
+
+.ticker{background:var(--gold);padding:10px 48px;display:flex;gap:56px;justify-content:center;flex-wrap:wrap;}
+.ticker-item{font-size:11px;color:#000;font-weight:600;letter-spacing:0.5px;display:flex;align-items:center;gap:8px;}
+.ticker-dot{width:4px;height:4px;background:#000;border-radius:50%;flex-shrink:0;}
+
+.s-white{background:#fff;padding:100px 48px;}
+.s-gray{background:#f5f5f7;padding:100px 48px;}
+.s-black{background:#000;padding:100px 48px;}
+
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:500;margin-bottom:12px;display:block;}
+.section-h{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px;}
+.section-h-light{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px;color:#f5f5f7;}
+.section-sub{font-size:17px;color:#6e6e73;line-height:1.6;max-width:520px;margin-bottom:48px;}
+.section-sub-light{font-size:17px;color:#86868b;line-height:1.6;max-width:520px;margin-bottom:48px;}
+
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:#e0e0e5;}
+.prod-card{background:#fff;padding:48px 36px;cursor:pointer;transition:background 0.2s;}
+.prod-card:hover{background:#fafafa;}
+.prod-num{font-size:11px;color:#aeaeb2;letter-spacing:1px;margin-bottom:28px;}
+.prod-icon{font-size:32px;color:var(--gold);margin-bottom:20px;}
+.prod-card h3{font-size:20px;font-weight:600;letter-spacing:-0.5px;color:#1d1d1f;margin-bottom:10px;}
+.prod-card p{font-size:13px;color:#6e6e73;line-height:1.65;margin-bottom:24px;}
+.prod-link{font-size:13px;color:var(--gold);display:inline-flex;align-items:center;gap:6px;}
+
+.pas-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.pas-visual{background:#e8e8ed;border-radius:20px;height:360px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;}
+.pas-visual i{font-size:72px;color:var(--gold);}
+.pas-visual-tag{font-size:10px;letter-spacing:3px;color:#aeaeb2;font-weight:500;}
+.pas-list{list-style:none;margin-bottom:36px;}
+.pas-list li{font-size:15px;color:#1d1d1f;padding:14px 0;border-bottom:0.5px solid #e0e0e5;display:flex;align-items:center;gap:12px;}
+.pas-list li:first-child{border-top:0.5px solid #e0e0e5;}
+.pas-list i{font-size:18px;color:var(--gold);flex-shrink:0;}
+.btn-dark{background:#000;color:#fff;border:none;padding:14px 32px;border-radius:980px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block;}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:0.5px solid #1d1d1f;}
+.stat-item{padding:52px 32px;border-right:0.5px solid #1d1d1f;}
+.stat-item:last-child{border-right:none;}
+.stat-n{font-size:40px;font-weight:700;color:var(--gold2);letter-spacing:-2px;margin-bottom:8px;}
+.stat-l{font-size:12px;color:#6e6e73;line-height:1.5;}
+
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;}
+.why-card{padding:36px 28px;background:#fff;border-radius:18px;}
+.why-card i{font-size:28px;color:var(--gold);margin-bottom:20px;display:block;}
+.why-card h4{font-size:17px;font-weight:600;letter-spacing:-0.3px;color:#1d1d1f;margin-bottom:10px;}
+.why-card p{font-size:13px;color:#6e6e73;line-height:1.65;}
+
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:48px;}
+.news-card{background:#111;border-radius:18px;overflow:hidden;cursor:pointer;transition:transform 0.2s;}
+.news-card:hover{transform:translateY(-2px);}
+.news-img{height:140px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;}
+.news-img i{font-size:40px;color:#333;}
+.news-body{padding:28px;}
+.news-cat{font-size:10px;letter-spacing:2px;color:var(--gold2);margin-bottom:10px;font-weight:500;}
+.news-card h4{font-size:15px;color:#f5f5f7;line-height:1.5;font-weight:400;margin-bottom:16px;}
+.news-arrow{font-size:13px;color:#444;}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.contact-form{display:flex;flex-direction:column;gap:14px;}
+.contact-form input,.contact-form select{background:#f5f5f7;border:none;border-radius:12px;padding:16px 18px;font-size:15px;color:#1d1d1f;font-family:inherit;outline:none;width:100%;appearance:none;}
+.contact-form input::placeholder{color:#aeaeb2;}
+.contact-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.btn-submit{background:var(--gold2);color:#000;border:none;padding:16px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;width:100%;}
+.contact-info h2{font-size:36px;font-weight:700;letter-spacing:-1.5px;color:#1d1d1f;margin-bottom:16px;line-height:1.1;}
+.contact-info p{font-size:15px;color:#6e6e73;line-height:1.7;margin-bottom:32px;}
+.contact-detail{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.contact-detail i{font-size:18px;color:var(--gold);}
+.contact-detail span{font-size:14px;color:#1d1d1f;}
+
+.footer{background:#000;padding:64px 48px 32px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.footer-logo{font-size:20px;font-weight:700;color:#f5f5f7;letter-spacing:-0.5px;margin-bottom:12px;}
+.footer-logo em{font-style:normal;color:var(--gold2);}
+.footer-tagline{font-size:13px;color:#6e6e73;line-height:1.7;margin-bottom:20px;}
+.footer-social{display:flex;gap:16px;}
+.footer-social a{color:#6e6e73;font-size:20px;text-decoration:none;}
+.footer-social a:hover{color:var(--gold2);}
+.footer h5{font-size:11px;color:#6e6e73;letter-spacing:1px;font-weight:500;margin-bottom:16px;}
+.footer ul{list-style:none;}
+.footer ul li{margin-bottom:10px;}
+.footer ul li a{font-size:13px;color:#aeaeb2;text-decoration:none;}
+.footer ul li a:hover{color:var(--gold2);}
+.footer-bottom{border-top:0.5px solid #1d1d1f;padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom span{font-size:12px;color:#6e6e73;}
+
+@media(max-width:768px){
+  .nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hero{padding:80px 24px 60px;}
+  .s-white,.s-gray,.s-black{padding:60px 24px;}
+  .pas-wrap,.contact-wrap{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .stat-item:nth-child(2){border-right:none;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .ticker{gap:24px;padding:10px 24px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="nav-logo">ARB·<em>Seguros</em></a>
+  <div class="nav-links">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#productos">Productos</a>
+    <a href="#pas">Para PAS</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#noticias">Noticias</a>
+  </div>
+  <a href="https://allrisksbroker.com.ar" class="nav-cta">Portal PAS →</a>
+</nav>
+
+<section class="hero">
+  <span class="eyebrow-light">All Risks Broker · Argentina</span>
+  <h1>Tu cobertura.<br>Tu <em>tranquilidad.</em></h1>
+  <p class="hero-sub">Diseñamos soluciones de seguros para personas, empresas y productores que exigen lo mejor del mercado.</p>
+  <div class="hero-actions">
+    <a href="#productos" class="btn-gold">Conocé productos</a>
+    <a href="#pas" class="btn-ghost">Soy PAS →</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-item">
+      <div class="hero-scroll-num">+20</div>
+      <div class="hero-scroll-lbl">COMPAÑÍAS</div>
+    </div>
+    <div class="hero-scroll-item">
+      <div class="hero-scroll-num">+5K</div>
+      <div class="hero-scroll-lbl">CLIENTES</div>
+    </div>
+    <div class="hero-scroll-item">
+      <div class="hero-scroll-num">+300</div>
+      <div class="hero-scroll-lbl">PRODUCTORES</div>
+    </div>
+    <div class="hero-scroll-item">
+      <div class="hero-scroll-num">24/7</div>
+      <div class="hero-scroll-lbl">SINIESTROS</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-item"><span class="ticker-dot"></span>Cobertura nacional</div>
+  <div class="ticker-item"><span class="ticker-dot"></span>Gestión de siniestros 24/7</div>
+  <div class="ticker-item"><span class="ticker-dot"></span>Cuotas sin interés</div>
+  <div class="ticker-item"><span class="ticker-dot"></span>Portal digital para PAS</div>
+</div>
+
+<section class="s-white" id="productos" style="padding-bottom:0;padding-top:80px;">
+  <div style="text-align:center;margin-bottom:56px;">
+    <span class="eyebrow">Productos</span>
+    <div class="section-h">Cobertura para cada necesidad.</div>
+  </div>
+</section>
+
+<div class="prod-grid">
+  <div class="prod-card">
+    <div class="prod-num">01</div>
+    <div class="prod-icon"><i class="ti ti-car"></i></div>
+    <h3>Seguro de auto</h3>
+    <p>Terceros, terceros completos y todo riesgo con las mejores compañías del mercado argentino.</p>
+    <div class="prod-link">Cotizá <i class="ti ti-arrow-right" style="font-size:13px"></i></div>
+  </div>
+  <div class="prod-card">
+    <div class="prod-num">02</div>
+    <div class="prod-icon"><i class="ti ti-home"></i></div>
+    <h3>Hogar y consorcio</h3>
+    <p>Protección integral para tu vivienda, contenidos y responsabilidad civil ante terceros.</p>
+    <div class="prod-link">Cotizá <i class="ti ti-arrow-right" style="font-size:13px"></i></div>
+  </div>
+  <div class="prod-card">
+    <div class="prod-num">03</div>
+    <div class="prod-icon"><i class="ti ti-heart-rate-monitor"></i></div>
+    <h3>Accidentes personales</h3>
+    <p>Cobertura ante incapacidades, gastos médicos y fallecimiento accidental para toda la familia.</p>
+    <div class="prod-link">Cotizá <i class="ti ti-arrow-right" style="font-size:13px"></i></div>
+  </div>
+  <div class="prod-card">
+    <div class="prod-num">04</div>
+    <div class="prod-icon"><i class="ti ti-building"></i></div>
+    <h3>Corporativos</h3>
+    <p>Soluciones a medida para empresas: incendio, robo, responsabilidad civil y mala praxis.</p>
+    <div class="prod-link">Cotizá <i class="ti ti-arrow-right" style="font-size:13px"></i></div>
+  </div>
+  <div class="prod-card">
+    <div class="prod-num">05</div>
+    <div class="prod-icon"><i class="ti ti-file-certificate"></i></div>
+    <h3>Seguro de caución</h3>
+    <p>Garantías para contratos públicos y privados. Gestión rápida, sin burocracia innecesaria.</p>
+    <div class="prod-link">Cotizá <i class="ti ti-arrow-right" style="font-size:13px"></i></div>
+  </div>
+  <div class="prod-card">
+    <div class="prod-num">06</div>
+    <div class="prod-icon"><i class="ti ti-tractor"></i></div>
+    <h3>Agro y PyMEs</h3>
+    <p>Coberturas específicas para el sector agropecuario y empresas en pleno crecimiento.</p>
+    <div class="prod-link">Cotizá <i class="ti ti-arrow-right" style="font-size:13px"></i></div>
+  </div>
+</div>
+
+<section class="s-gray" id="pas">
+  <div class="pas-wrap">
+    <div class="pas-visual">
+      <i class="ti ti-user-star"></i>
+      <div class="pas-visual-tag">PORTAL PAS · ARB</div>
+    </div>
+    <div>
+      <span class="eyebrow">Para productores</span>
+      <div class="section-h">El broker que trabaja para vos.</div>
+      <p class="section-sub">Sumate a ARB y operá con respaldo real: tecnología, comisiones competitivas y soporte permanente para que tu cartera crezca sin límites.</p>
+      <ul class="pas-list">
+        <li><i class="ti ti-check"></i>Acceso a más de 20 compañías aseguradoras</li>
+        <li><i class="ti ti-check"></i>Portal con cotizadores en tiempo real</li>
+        <li><i class="ti ti-check"></i>Comisiones altas y liquidación puntual</li>
+        <li><i class="ti ti-check"></i>Materiales de venta y capacitaciones incluidas</li>
+        <li><i class="ti ti-check"></i>Soporte en gestión de siniestros</li>
+      </ul>
+      <a href="https://allrisksbroker.com.ar" class="btn-dark">Quiero ser PAS de ARB →</a>
+    </div>
+  </div>
+</section>
+
+<section class="s-black">
+  <span class="eyebrow-light" style="display:block;text-align:center;margin-bottom:0;">El grupo en números</span>
+  <div class="stats-row" style="margin-top:40px;">
+    <div class="stat-item">
+      <div class="stat-n">+20</div>
+      <div class="stat-l">Compañías aseguradoras en cartera</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">+5K</div>
+      <div class="stat-l">Clientes asegurados en todo el país</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">+300</div>
+      <div class="stat-l">Productores asociados activos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">24/7</div>
+      <div class="stat-l">Atención en gestión de siniestros</div>
+    </div>
+  </div>
+</section>
+
+<section class="s-gray" id="nosotros">
+  <div style="text-align:center;margin-bottom:56px;">
+    <span class="eyebrow">Por qué elegirnos</span>
+    <div class="section-h">La diferencia ARB.</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <i class="ti ti-rocket"></i>
+      <h4>Respuesta inmediata</h4>
+      <p>Gestión ágil de consultas, cotizaciones y siniestros sin burocracia ni demoras innecesarias.</p>
+    </div>
+    <div class="why-card">
+      <i class="ti ti-award"></i>
+      <h4>+20 años de experiencia</h4>
+      <p>Trayectoria comprobada en el mercado asegurador argentino con resultados reales.</p>
+    </div>
+    <div class="why-card">
+      <i class="ti ti-device-laptop"></i>
+      <h4>Plataforma digital</h4>
+      <p>Portal online para PAS y clientes: cotizá, gestioná y seguí tus pólizas desde cualquier lugar.</p>
+    </div>
+    <div class="why-card">
+      <i class="ti ti-currency-dollar"></i>
+      <h4>Cuotas sin interés</h4>
+      <p>Financiación accesible para que la protección no sea un obstáculo en ningún contexto.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s-black" id="noticias">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+    <div>
+      <span class="eyebrow-light">Novedades</span>
+      <div class="section-h-light">Lo último en seguros.</div>
+    </div>
+    <a href="#" style="font-size:13px;color:var(--gold2);text-decoration:none;">Ver todas →</a>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-img"><i class="ti ti-car-crash"></i></div>
+      <div class="news-body">
+        <div class="news-cat">Auto</div>
+        <h4>Responsabilidad del conductor ante accidentes con peatones: qué cubre tu póliza</h4>
+        <div class="news-arrow">Leer más →</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img"><i class="ti ti-chart-line"></i></div>
+      <div class="news-body">
+        <div class="news-cat">Mercado</div>
+        <h4>Inflación y seguros: cómo proteger el valor real de tu cobertura en Argentina</h4>
+        <div class="news-arrow">Leer más →</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-img"><i class="ti ti-users"></i></div>
+      <div class="news-body">
+        <div class="news-cat">PAS</div>
+        <h4>Cómo crecer como productor asesor en un mercado que se digitaliza cada vez más</h4>
+        <div class="news-arrow">Leer más →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s-white" id="contacto">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <span class="eyebrow">Contacto</span>
+      <h2>Hablá con nuestro equipo.</h2>
+      <p>Completá el formulario y nos ponemos en contacto. Sin compromisos, sin demoras.</p>
+      <div class="contact-detail"><i class="ti ti-mail"></i><span>info@allrisksbroker.com.ar</span></div>
+      <div class="contact-detail"><i class="ti ti-brand-whatsapp"></i><span>+54 11 · Atención inmediata</span></div>
+      <div class="contact-detail"><i class="ti ti-map-pin"></i><span>Buenos Aires, Argentina</span></div>
+    </div>
+    <div class="contact-form">
+      <div class="contact-row">
+        <input type="text" placeholder="Nombre">
+        <input type="text" placeholder="Apellido">
+      </div>
+      <input type="email" placeholder="Tu email">
+      <input type="tel" placeholder="Teléfono / WhatsApp">
+      <select>
+        <option>¿Qué necesitás?</option>
+        <option>Cotizar un seguro</option>
+        <option>Gestionar un siniestro</option>
+        <option>Unirme como PAS</option>
+        <option>Otra consulta</option>
+      </select>
+      <button class="btn-submit">Enviar consulta</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">ARB·<em>Seguros</em></div>
+      <div class="footer-tagline">Broker de seguros con presencia nacional. Soluciones para personas, empresas y productores asesores en toda Argentina.</div>
+      <div class="footer-social">
+        <a href="https://instagram.com"><i class="ti ti-brand-instagram"></i></a>
+        <a href="https://linkedin.com"><i class="ti ti-brand-linkedin"></i></a>
+        <a href="https://wa.me"><i class="ti ti-brand-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <h5>Productos</h5>
+      <ul>
+        <li><a href="#">Seguro de auto</a></li>
+        <li><a href="#">Hogar y consorcio</a></li>
+        <li><a href="#">Accidentes personales</a></li>
+        <li><a href="#">Corporativos</a></li>
+        <li><a href="#">Seguro de caución</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Para PAS</h5>
+      <ul>
+        <li><a href="https://allrisksbroker.com.ar">Portal del productor</a></li>
+        <li><a href="#">Quiero ser PAS</a></li>
+        <li><a href="#">Capacitaciones</a></li>
+        <li><a href="#">Material de ventas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#">Nosotros</a></li>
+        <li><a href="#">Noticias</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="https://allrisksbroker.com.ar">allrisksbroker.com.ar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>©2025 ARB Seguros — All Risks Broker. Todos los derechos reservados.</span>
+    <span>Privacidad · Legales</span>
+  </div>
+</footer>
+
+</body>
+</html>
